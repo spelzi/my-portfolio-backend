@@ -2,10 +2,6 @@ import { makeCollectionRouter } from "../lib/collectionRouter.js";
 
 const isNonEmptyString = (v) => typeof v === "string" && v.trim().length > 0;
 
-// The frontend's admin form sends stack as a comma-separated string
-// ("React, Vite, Supabase"); PastWork.jsx already normalizes either an
-// array or a string when rendering. We store it as a real Postgres array,
-// accepting either shape from the client.
 function normalizeStack(stack) {
   if (Array.isArray(stack)) {
     return stack.map((s) => String(s).trim()).filter(Boolean);

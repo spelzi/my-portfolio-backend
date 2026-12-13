@@ -1,6 +1,3 @@
-// Copied exactly from src/Component/Admin/AdminPastWork.jsx defaultProjects
-// in the frontend repo, so the Supabase-backed site shows identical content
-// to what visitors currently see on first cutover.
 export const projects = [
   {
     id: "p1",

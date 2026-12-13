@@ -1,22 +1,3 @@
-/**
- * scripts/seed.js
- *
- * Populates the posts, projects, and videos tables with the site's current
- * default content — the same data that's hardcoded in the frontend's
- * postsData.js / videosData.js / AdminPastWork.jsx. Run this ONCE after
- * creating the schema (supabase/schema.sql) so the live site shows the same
- * content on day one that it showed when everything lived in localStorage.
- *
- * Safe to re-run: it deletes and re-inserts each table's rows, so running
- * it twice just re-seeds the same data (it will NOT duplicate rows, but it
- * WILL overwrite any real edits you've made via the admin panel since the
- * last seed — don't run this again after you've started using the live
- * admin panel for real content).
- *
- * Usage:
- *   npm run seed
- */
-
 import "dotenv/config";
 import { supabase } from "../lib/supabaseClient.js";
 import { posts } from "./_postsSeed.js";

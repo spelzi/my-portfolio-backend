@@ -1,9 +1,3 @@
-/**
- * Default video data.
- * Replace youtubeId values with your real YouTube video IDs via the Admin Panel.
- * A YouTube video ID is the part after ?v= in the URL.
- * e.g. https://www.youtube.com/watch?v=dQw4w9WgXcQ → ID is dQw4w9WgXcQ
- */
 export const defaultVideos = [
   {
     id: "vid_1",

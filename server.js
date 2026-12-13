@@ -1,7 +1,3 @@
-// Must be the very first import: ES module imports run in order, and
-// Routes/posts.js (imported below) pulls in supabaseClient.js, which reads
-// process.env at module-load time. If dotenv hadn't loaded .env yet, that
-// check would always fail — even with a correctly filled-in .env file.
 import "dotenv/config";
 
 import express from "express";
@@ -18,9 +14,7 @@ import videosRoutes from "./Routes/videos.js";
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// ─── Startup environment validation ──────────────────────────────
-// Fail fast and loud with a specific list of what's missing, rather than
-// booting successfully and failing mysteriously on the first real request.
+//Startup environment validation 
 const REQUIRED_ENV_VARS = [
   "RESEND_API_KEY",
   "EMAIL_USER",
@@ -36,10 +30,10 @@ if (missingEnvVars.length > 0) {
   );
 }
 
-// ─── Security headers ────────────────────────────────────────────
+//  Security headers 
 app.use(helmet());
 
-// ─── CORS ────────────────────────────────────────────────────────
+//  CORS 
 app.use(
   cors({
     origin: [
@@ -51,13 +45,10 @@ app.use(
   }),
 );
 
-// ─── Body parser, explicit size limit ────────────────────
-// 2mb accommodates full blog post content arrays (posts/projects/videos
-// PUT payloads). send-email's own payload is separately capped at the
-// field level (message max 5000 chars) regardless of this ceiling.
+// Body parser, explicit size limit 
 app.use(bodyParser.json({ limit: "2mb" }));
 
-// ─── Rate limiters ───────────────────────────────────────────────
+// Rate limiters 
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 10,
@@ -74,12 +65,8 @@ const contactFormLimiter = rateLimit({
   message: { error: "Too many messages sent. Please try again later." },
 });
 
-// ─── Routes ──────────────────────────────────────────────────────
+// Routes 
 app.use("/api/auth", authLimiter, authRoutes);
-
-// Content collections: GET is public (no auth), PUT is admin-only (JWT
-// checked inside each router) with its own independent rate limit.
-// See lib/collectionRouter.js for the shared implementation.
 app.use("/api/posts", postsRoutes);
 app.use("/api/projects", projectsRoutes);
 app.use("/api/videos", videosRoutes);
@@ -89,7 +76,7 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 app.post("/send-email", contactFormLimiter, async (req, res) => {
   const { from_name, from_email, message } = req.body;
 
-  // FIX 1: Input validation ─────────────────────────────────────
+  // Input validation
   if (!from_name || !from_email || !message) {
     return res.status(400).json({ error: "All fields are required." });
   }
@@ -121,7 +108,7 @@ app.post("/send-email", contactFormLimiter, async (req, res) => {
       .json({ error: "Message must be between 1 and 5000 characters." });
   }
 
-  // FIX 2: Strip HTML tags to sanitize input ────────────────────
+  //Strip HTML tags to sanitize input 
   const sanitize = (str) => str.replace(/<[^>]*>/g, "").trim();
   const safeName = sanitize(from_name);
   const safeEmail = from_email.trim();
